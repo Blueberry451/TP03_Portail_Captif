@@ -1,0 +1,190 @@
+/* ---------- Général ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #0f172a;
+  color: #1e293b;
+}
+
+/* ---------- Container principal : 2 colonnes sur desktop ---------- */
+.captive-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---------- Colonne gauche : illustration corporate ---------- */
+.illustration-panel {
+  flex: 1;
+  background: linear-gradient(160deg, #0f172a 0%, #1e3a8a 100%);
+  color: #e2e8f0;
+  padding: 60px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.brand-mark {
+  font-size: 1.4rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 40px;
+}
+
+.brand-mark span {
+  color: #38bdf8;
+}
+
+/* Typographie fluide avec clamp() : min, valeur idéale liée à la largeur, max */
+.security-title {
+  font-size: clamp(1.4rem, 3vw + 1rem, 2.4rem);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.security-text {
+  font-size: clamp(0.95rem, 1vw + 0.6rem, 1.1rem);
+  line-height: 1.6;
+  color: #cbd5e1;
+  max-width: 480px;
+}
+
+.security-rules {
+  margin-top: 30px;
+  padding-left: 20px;
+  color: #94a3b8;
+  font-size: clamp(0.85rem, 0.8vw + 0.5rem, 1rem);
+  line-height: 2;
+}
+
+/* ---------- Colonne droite : formulaire ---------- */
+.form-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background-color: #f8fafc;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 380px;
+}
+
+.wifi-icon {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.portal-title {
+  font-size: clamp(1.3rem, 2vw + 1rem, 1.8rem);
+  margin: 0 0 6px 0;
+  color: #0f172a;
+}
+
+.portal-subtitle {
+  color: #64748b;
+  margin: 0 0 30px 0;
+  font-size: 0.95rem;
+}
+
+.form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-card label {
+  font-size: 0.85rem;
+  color: #334155;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+/* Ergonomie tactile mobile : hauteur min 44px + taille de police min 16px
+   (empêche le zoom automatique d'iOS Safari au focus) */
+.form-card input[type="text"],
+.form-card input[type="password"] {
+  min-height: 44px;
+  font-size: 1rem; /* 16px : évite le zoom iOS */
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: white;
+  color: #0f172a;
+}
+
+.form-card input[type="text"]:focus,
+.form-card input[type="password"]:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.checkbox-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 0.85rem;
+  color: #475569;
+  cursor: pointer;
+}
+
+.checkbox-line input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-height: unset;
+  flex-shrink: 0;
+}
+
+.checkbox-line a {
+  color: #2563eb;
+}
+
+.form-card input[type="submit"] {
+  margin-top: 22px;
+  min-height: 44px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #2563eb, #1d4ed8);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-card input[type="submit"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+}
+
+.help-text {
+  margin-top: 24px;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  text-align: center;
+}
+
+/* =========================================================
+   MEDIA QUERY MOBILE
+   90% des connexions se font sur smartphone : on masque
+   totalement la colonne illustration (display: none) pour
+   économiser la bande passante et accélérer le chargement.
+   ========================================================= */
+@media (max-width: 768px) {
+  .illustration-panel {
+    display: none;
+  }
+
+  .captive-container {
+    flex-direction: column;
+  }
+
+  .form-panel {
+    padding: 30px 20px;
+  }
+}

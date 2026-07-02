@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infratech-Guest — Portail Captif Wi-Fi</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="captive-container">
+
+    <!-- Colonne illustration : masquée sur mobile via display:none -->
+    <section class="illustration-panel">
+      <div class="brand-mark">Infratech<span>.</span></div>
+      <h1 class="security-title">Consignes de sécurité physique</h1>
+      <p class="security-text">
+        L'accès au Data Center est strictement réservé au personnel autorisé.
+        Le port du badge est obligatoire en toute circonstance, y compris dans
+        les zones communes. Toute personne non accompagnée doit être signalée
+        immédiatement à l'accueil.
+      </p>
+      <ul class="security-rules">
+        <li>Badge visible en permanence</li>
+        <li>Aucun appareil photo en salle serveurs</li>
+        <li>Portes toujours refermées derrière vous</li>
+        <li>Visiteurs accompagnés uniquement</li>
+      </ul>
+    </section>
+
+    <!-- Colonne formulaire : toujours visible -->
+    <section class="form-panel">
+      <div class="form-card">
+        <div class="wifi-icon">📶</div>
+        <h2 class="portal-title">Bienvenue sur Infratech-Guest</h2>
+        <p class="portal-subtitle">Authentifiez-vous pour accéder à Internet</p>
+
+        <form action="#" method="post">
+          <label for="username">Identifiant</label>
+          <input type="text" id="username" name="username" placeholder="ex: invite.dupont">
+
+          <label for="password">Code temporaire</label>
+          <input type="password" id="password" name="password" placeholder="Code fourni à l'accueil">
+
+          <label class="checkbox-line">
+            <input type="checkbox" id="charte" name="charte">
+            <span>J'accepte la <a href="#">charte informatique</a> de l'entreprise</span>
+          </label>
+
+          <input type="submit" value="Se connecter au réseau">
+        </form>
+
+        <p class="help-text">Besoin d'aide ? Contactez l'accueil au poste 4200.</p>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>
